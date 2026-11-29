@@ -1,0 +1,67 @@
+[
+  {
+    "route": "confirm-sign-up",
+    "subject": "Kode konfirmasi akun PawMap",
+    "file": "confirm-sign-up.html"
+  },
+  {
+    "route": "invite-user",
+    "subject": "Kamu diundang bergabung ke PawMap",
+    "file": "invite-user.html"
+  },
+  {
+    "route": "magic-link-or-otp",
+    "subject": "Kode masuk PawMap",
+    "file": "magic-link-or-otp.html"
+  },
+  {
+    "route": "change-email-address",
+    "subject": "Konfirmasi perubahan email PawMap",
+    "file": "change-email-address.html"
+  },
+  {
+    "route": "reset-password",
+    "subject": "Kode pemulihan akun PawMap",
+    "file": "reset-password.html"
+  },
+  {
+    "route": "reauthentication",
+    "subject": "Kode verifikasi keamanan PawMap",
+    "file": "reauthentication.html"
+  },
+  {
+    "route": "password-changed",
+    "subject": "Kata sandi PawMap telah diubah",
+    "file": "password-changed.html"
+  },
+  {
+    "route": "email-address-changed",
+    "subject": "Alamat email PawMap telah diubah",
+    "file": "email-address-changed.html"
+  },
+  {
+    "route": "phone-number-changed",
+    "subject": "Nomor telepon PawMap telah diubah",
+    "file": "phone-number-changed.html"
+  },
+  {
+    "route": "sign-in-method-linked",
+    "subject": "Metode masuk ditambahkan ke PawMap",
+    "file": "sign-in-method-linked.html"
+  },
+  {
+    "route": "sign-in-method-removed",
+    "subject": "Metode masuk dihapus dari PawMap",
+    "file": "sign-in-method-removed.html"
+  },
+  {
+    "route": "mfa-method-added",
+    "subject": "Verifikasi tambahan diaktifkan di PawMap",
+    "file": "mfa-method-added.html"
+  },
+  {
+    "route": "mfa-method-removed",
+    "subject": "Verifikasi tambahan dilepas dari PawMap",
+    "file": "mfa-method-removed.html"
+  }
+]
