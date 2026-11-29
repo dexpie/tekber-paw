@@ -1,0 +1,9 @@
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/pawmap-icon.png
+  adaptive_icon_background: '#FAF7F0'
+  adaptive_icon_foreground: assets/branding/pawmap-icon.png
+  adaptive_icon_foreground_inset: 0
+  remove_alpha_ios: true
+  background_color_ios: '#FAF7F0'
