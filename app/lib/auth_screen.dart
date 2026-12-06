@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_messages.dart';
@@ -19,6 +22,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _name = TextEditingController();
+  StreamSubscription<AuthState>? _authSubscription;
   bool _register = false;
   bool _busy = false;
   bool _completed = false;
@@ -28,11 +32,34 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    _authSubscription = widget.client.auth.onAuthStateChange.listen((state) {
+      if (mounted &&
+          _checkEmail &&
+          state.event == AuthChangeEvent.signedIn &&
+          state.session != null &&
+          ModalRoute.of(context)?.isCurrent == true) {
+        _finishSignIn();
+      }
+    }, onError: (Object _, StackTrace _) {});
+  }
+
+  @override
   void dispose() {
+    _authSubscription?.cancel();
     _email.dispose();
     _password.dispose();
     _name.dispose();
     super.dispose();
+  }
+
+  void _finishSignIn() {
+    if (_completed) return;
+    setState(() => _completed = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Navigator.of(context).pop(true);
+    });
   }
 
   void _changeMode(bool register) {
@@ -62,6 +89,9 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                 .signUp(
                   email: _email.text.trim(),
                   password: _password.text,
+                  emailRedirectTo: kIsWeb
+                      ? null
+                      : 'app.pawmap.mobile.course://email-confirmed',
                   data: {'display_name': _name.text.trim()},
                 )
                 .timeout(const Duration(seconds: 20))
@@ -73,10 +103,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                 .timeout(const Duration(seconds: 20));
       if (!mounted) return;
       if (response.session != null) {
-        setState(() => _completed = true);
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) Navigator.of(context).pop(true);
-        });
+        _finishSignIn();
       } else if (_register) {
         setState(() {
           _checkEmail = true;
@@ -155,7 +182,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
             ? 'Cerita baru dimulai.'
             : 'Senang bertemu lagi.',
         description: _checkEmail
-            ? 'Jika pendaftaran berhasil, kode konfirmasi dikirim ke ${_email.text.trim()}. Masukkan kode dari email untuk mengaktifkan akunmu.'
+            ? 'Buka email yang dikirim ke ${_email.text.trim()}, lalu ketuk tautan konfirmasi. Jika email berisi kode, pilih Masukkan kode konfirmasi.'
             : _register
             ? 'Beri nama pada pertemuanmu. Simpan dan bagikan kabar kucing di sekitarmu.'
             : 'Masuk untuk menyimpan pertemuan dan berbagi kabar teman berbulu.',
@@ -313,7 +340,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                 if (_checkEmail)
                   TextButton(
                     onPressed: _busy ? null : () => _changeMode(false),
-                    child: const Text('Kembali / ganti email'),
+                    child: const Text('Sudah konfirmasi? Masuk'),
                   ),
                 const SizedBox(height: 12),
                 if (!_checkEmail)
