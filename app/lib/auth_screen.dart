@@ -1,5 +1,3 @@
-import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_messages.dart';
@@ -21,8 +19,6 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _name = TextEditingController();
-  StreamSubscription<AuthState>? _authSubscription;
-  bool _googlePending = false;
   bool _register = false;
   bool _busy = false;
   bool _completed = false;
@@ -32,76 +28,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   String? _error;
 
   @override
-  void initState() {
-    super.initState();
-    _authSubscription = widget.client.auth.onAuthStateChange.listen(
-      (state) {
-        if (_googlePending &&
-            state.event == AuthChangeEvent.signedIn &&
-            state.session != null) {
-          _finishSignIn();
-        }
-      },
-      onError: (_) {
-        if (mounted && _googlePending) {
-          setState(() {
-            _googlePending = false;
-            _busy = false;
-            _error =
-                'Masuk Google belum berhasil. Coba lagi atau gunakan email.';
-          });
-        }
-      },
-    );
-  }
-
-  void _finishSignIn() {
-    if (!mounted || _completed) return;
-    setState(() {
-      _completed = true;
-      _busy = false;
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) Navigator.of(context).pop(true);
-    });
-  }
-
-  Future<void> _signInGoogle() async {
-    if (_busy || _googlePending) return;
-    FocusScope.of(context).unfocus();
-    setState(() {
-      _busy = true;
-      _googlePending = true;
-      _error = null;
-    });
-    try {
-      final launched = await widget.client.auth
-          .signInWithOAuth(
-            OAuthProvider.google,
-            redirectTo: kIsWeb
-                ? Uri.base.origin
-                : 'app.pawmap.mobile://login-callback',
-            authScreenLaunchMode: LaunchMode.externalApplication,
-            queryParams: const {'prompt': 'select_account'},
-          )
-          .timeout(const Duration(seconds: 20));
-      if (!launched) throw StateError('Browser unavailable');
-    } catch (_) {
-      if (mounted && !_completed) {
-        setState(() {
-          _googlePending = false;
-          _error =
-              'Belum bisa membuka Google. Coba lagi atau masuk dengan email.';
-        });
-      }
-    } finally {
-      if (mounted && !_completed) setState(() => _busy = false);
-    }
-  }
-
-  @override
   void dispose() {
-    _authSubscription?.cancel();
     _email.dispose();
     _password.dispose();
     _name.dispose();
@@ -109,7 +36,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   }
 
   void _changeMode(bool register) {
-    if (_busy || _googlePending) return;
+    if (_busy) return;
     final email = _email.text;
     setState(() {
       _register = register;
@@ -123,7 +50,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   }
 
   Future<void> _submit() async {
-    if (_busy || _googlePending || !_form.currentState!.validate()) return;
+    if (_busy || !_form.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
@@ -181,7 +108,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
   }
 
   Future<void> _verifyEmail({bool sendFirst = false}) async {
-    if (_busy || _googlePending) return;
+    if (_busy) return;
     setState(() => _busy = true);
     final verified = await Navigator.push<bool>(
       context,
@@ -239,50 +166,9 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!_checkEmail) ...[
-                  OutlinedButton.icon(
-                    onPressed: _busy || _googlePending ? null : _signInGoogle,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(54),
-                      side: const BorderSide(color: Color(0xffd7e2d1)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    icon: Image.asset(
-                      'assets/branding/google-g.png',
-                      width: 18,
-                      height: 18,
-                      excludeFromSemantics: true,
-                    ),
-                    label: const Text('Lanjutkan dengan Google'),
-                  ),
-                  if (_googlePending) ...[
-                    const SizedBox(height: 12),
-                    Semantics(
-                      liveRegion: true,
-                      child: const Text(
-                        'Selesaikan masuk di browser, lalu kembali ke PawMap.',
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: _busy
-                          ? null
-                          : () => setState(() => _googlePending = false),
-                      child: const Text('Batal masuk Google'),
-                    ),
-                  ],
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 20),
-                    child: Text(
-                      'atau dengan email',
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-                if (!_checkEmail) ...[
                   if (_register) ...[
                     TextFormField(
-                      enabled: !_busy && !_googlePending,
+                      enabled: !_busy,
                       controller: _name,
                       maxLength: 60,
                       textCapitalization: TextCapitalization.words,
@@ -299,7 +185,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                     const SizedBox(height: 16),
                   ],
                   TextFormField(
-                    enabled: !_busy && !_googlePending,
+                    enabled: !_busy,
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
@@ -316,7 +202,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
-                    enabled: !_busy && !_googlePending,
+                    enabled: !_busy,
                     controller: _password,
                     obscureText: !_showPassword,
                     enableSuggestions: false,
@@ -368,7 +254,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                   ],
                   const SizedBox(height: 24),
                   FilledButton.icon(
-                    onPressed: _busy || _googlePending ? null : _submit,
+                    onPressed: _busy ? null : _submit,
                     icon: _busy
                         ? const SizedBox(
                             width: 20,
@@ -389,14 +275,14 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                   ),
                   if (_needsConfirmation)
                     TextButton(
-                      onPressed: _busy || _googlePending
+                      onPressed: _busy
                           ? null
                           : () => _verifyEmail(sendFirst: true),
                       child: const Text('Konfirmasi email / kirim kode'),
                     ),
                   if (!_register)
                     TextButton(
-                      onPressed: _busy || _googlePending
+                      onPressed: _busy
                           ? null
                           : () async {
                               final changed = await Navigator.push<bool>(
@@ -432,9 +318,7 @@ class _SupabaseAuthScreenState extends State<SupabaseAuthScreen> {
                 const SizedBox(height: 12),
                 if (!_checkEmail)
                   TextButton(
-                    onPressed: _busy || _googlePending
-                        ? null
-                        : () => _changeMode(!_register),
+                    onPressed: _busy ? null : () => _changeMode(!_register),
                     child: Text(
                       _register
                           ? 'Sudah punya akun? Masuk'

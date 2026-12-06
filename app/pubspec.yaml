@@ -76,7 +76,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/branding/pawmap-icon.png
-    - assets/branding/google-g.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
