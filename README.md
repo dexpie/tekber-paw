@@ -8,7 +8,7 @@ Proyek Flutter Android untuk tugas Teknologi Berkembang Kelompok 4. PawMap diran
 |---|---:|---|
 | Fabio Andrea Liui | 5026241146 | [@fabio](https://github.com/fabio) |
 | Fawzy Muhammad Dzaake | 5026241064 | [@jiwline](https://github.com/jiwline) |
-| Dimas Ananda Destariansyah | 5026241113 | [@dimas](https://github.com/dimas) |
+| Dimas Ananda Destariansyah | 5026241113 | [@dimas](https://github.com/dimasdesta1812) |
 | Gading Putra Priyanto | 5026241129 | [@dexpie](https://github.com/dexpie) |
 | Logica Fikru Al Farabi | 5026241207 | [@logica](https://github.com/logica) |
 | Muhammad Faishal Ardiansyah | 5026241198 | [@ishalllll](https://github.com/ishalllll) |
