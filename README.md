@@ -6,11 +6,11 @@ Proyek Flutter Android untuk tugas Teknologi Berkembang Kelompok 4. PawMap diran
 
 | Nama | NRP | Username GitHub |
 |---|---:|---|
-| Fabio Andrea Liui | 5026241146 | [@fabio](https://github.com/fabio) |
-| Fawzy Muhammad Dzaake | 5026241064 | [@jiwline](https://github.com/jiwline) |
+| Fabio Andrea Liui | 5026241146 | [@fabio](https://github.com/FabioAndrea) |
+| Fawzy Muhammad Dzaake | 5026241064 | [@jiwline](https://github.com/jiwlinee) |
 | Dimas Ananda Destariansyah | 5026241113 | [@dimas](https://github.com/dimasdesta1812) |
 | Gading Putra Priyanto | 5026241129 | [@dexpie](https://github.com/dexpie) |
-| Logica Fikru Al Farabi | 5026241207 | [@logica](https://github.com/logica) |
+| Logica Fikru Al Farabi | 5026241207 | [@logica](https://github.com/logica-AL) |
 | Muhammad Faishal Ardiansyah | 5026241198 | [@ishalllll](https://github.com/ishalllll) |
 
 ## Menjalankan PawMap untuk demo
