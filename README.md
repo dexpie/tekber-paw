@@ -2,6 +2,17 @@
 
 Proyek Flutter Android untuk tugas Teknologi Berkembang Kelompok 4. PawMap dirancang untuk mencatat penampakan kucing dan menampilkan riwayat lokasi serta waktu penampakannya dalam satu profil.
 
+## Anggota Kelompok
+
+| Nama | NRP | Username GitHub |
+|---|---:|---|
+| Fabio Andrea Liui | 5026241146 | [@fabio](https://github.com/fabio) |
+| Fawzy Muhammad Dzaake | 5026241064 | [@jiwline](https://github.com/jiwline) |
+| Dimas Ananda Destariansyah | 5026241113 | [@dimas](https://github.com/dimas) |
+| Gading Putra Priyanto | 5026241129 | [@dexpie](https://github.com/dexpie) |
+| Logica Fikru Al Farabi | 5026241207 | [@logica](https://github.com/logica) |
+| Muhammad Faishal Ardiansyah | 5026241198 | [@ishalllll](https://github.com/ishalllll) |
+
 ## Menjalankan PawMap untuk demo
 
 Aplikasi PawMap untuk demo berada di folder `app/`. Ikuti [panduan konfigurasi demo](app/README-WEEK13.md) untuk menyiapkan `app/config/course.local.json` dengan konfigurasi Supabase proyek tugas.
